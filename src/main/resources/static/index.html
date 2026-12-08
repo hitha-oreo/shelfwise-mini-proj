@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Shelfwise · Library Management</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='4' y='6' width='6' height='20' rx='1' fill='%23d9472b'/><rect x='12' y='4' width='6' height='22' rx='1' fill='%231f4d45'/><rect x='20' y='8' width='7' height='18' rx='1' fill='%23e3a63b' transform='rotate(8 23 17)'/></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app">
+    <aside class="rail">
+        <a class="brand" href="#/dashboard">
+            <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="brand-name">Shelf<em>wise</em></span>
+        </a>
+        <nav class="nav">
+            <a href="#/dashboard" data-route="dashboard"><span class="nav-no">01</span>Overview</a>
+            <a href="#/catalog" data-route="catalog"><span class="nav-no">02</span>Catalogue</a>
+            <a href="#/members" data-route="members"><span class="nav-no">03</span>Members</a>
+            <a href="#/circulation" data-route="circulation"><span class="nav-no">04</span>Circulation</a>
+        </nav>
+        <div class="rail-foot">
+            <button class="search-trigger" id="openPalette" type="button">
+                <span>Find</span><kbd>Ctrl K</kbd>
+            </button>
+            <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+                <span class="sun">☀</span><span class="moon">☾</span>
+            </button>
+            <p class="rules" id="rulesLine">Loading rules…</p>
+        </div>
+    </aside>
+
+    <main class="main" id="view" tabindex="-1">
+        <div class="loading">Opening the stacks…</div>
+    </main>
+</div>
+
+<!-- Side drawer (book / member details) -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawerClose" aria-label="Close">✕</button>
+    <div id="drawerBody"></div>
+</aside>
+
+<!-- Modal (forms) -->
+<dialog class="modal" id="modal">
+    <form method="dialog" class="modal-inner" id="modalForm" novalidate>
+        <header class="modal-head">
+            <h2 id="modalTitle">Form</h2>
+            <button type="button" class="icon-btn" id="modalClose" aria-label="Close">✕</button>
+        </header>
+        <div class="modal-body" id="modalBody"></div>
+        <footer class="modal-foot">
+            <button type="button" class="btn ghost" id="modalCancel">Cancel</button>
+            <button type="submit" class="btn primary" id="modalSubmit">Save</button>
+        </footer>
+    </form>
+</dialog>
+
+<!-- Command palette -->
+<dialog class="palette" id="palette">
+    <div class="palette-inner">
+        <input type="search" id="paletteInput" placeholder="Search books, authors, members, ISBN…" autocomplete="off">
+        <ul id="paletteResults"></ul>
+        <p class="palette-hint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+    </div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
